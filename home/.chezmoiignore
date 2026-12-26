@@ -1,0 +1,3 @@
+{{ if ne .machine "macbook" }}
+.config/mise
+{{ end }}

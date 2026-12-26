@@ -1,13 +1,19 @@
-#!/bin/sh
+#!/bin/bash
+# Bootstrap a new Apple Silicon Mac. Safe to run again.
+set -euo pipefail
 
-# Ask for the administrator password upfront
-sudo -v
+if [[ "$(uname -sm)" != "Darwin arm64" ]]; then
+  echo "This setup only supports Apple Silicon Macs." >&2
+  exit 1
+fi
 
-echo "Setting up your Mac..."
+# The Homebrew installer also installs the Xcode Command Line Tools
+if [[ ! -x /opt/homebrew/bin/brew ]]; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
-source "_homebrew.sh"
-source "_shell.sh"
-source "_settings.sh"
+command -v chezmoi >/dev/null || brew install chezmoi
 
-# Set macOS preferences - we will run this last because this will reload the shell
-# source ./.macos
+# Clones the repo to ~/.local/share/chezmoi, asks which Mac this is, applies everything
+chezmoi init --apply brunogaspar

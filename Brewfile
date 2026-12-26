@@ -1,48 +1,27 @@
-# Shells
-brew "bash"
-brew "zsh"
+# Command-line tools and fonts for every Mac. Kept small on purpose: PHP, Composer,
+# Node, pnpm and databases run in Docker (OrbStack, see Brewfile.apps).
+# Extras for one Mac go in Brewfile.macbook or Brewfile.studio.
 
-# CLI Utilities
-brew "coreutils"
+# Setup
+brew "chezmoi"
+brew "mas"
+
+# Core CLI
+brew "gh"
 brew "git"
-brew "grep"
-brew "svn"
 
-# Other Tools
-#brew "imagemagick"
-brew "libyaml"
-#brew "pkg-config"
+# Used by docker-dev, which also installs and configures dnsmasq itself
+brew "direnv" # puts the container wrappers for php, composer, pnpm... on PATH
+brew "jq"
 
-# Development
-#brew "composer"
-#brew "node"
-#brew "pnpm"
-
-# Apps
-cask "1password"
-cask "adobe-creative-cloud"
-cask "bruno"
-cask "discord"
-#cask "docker"
-cask "dropbox"
-cask "jetbrains-toolbox"
-cask "linear-linear"
-cask "notion-calendar"
-cask "postman"
-cask "orbstack"
-cask "slack"
-cask "spotify"
-cask "tableplus"
-cask "tower"
-cask "tuple"
-cask "warp"
-
-# Browsers
-cask "firefox"
-cask "google-chrome"
+# SSH proxy for Cloudflare Access hosts
+brew "cloudflared"
 
 # Fonts
 cask "font-fira-code"
+cask "font-lato"
 cask "font-open-sans"
 cask "font-roboto"
 cask "font-source-code-pro"
+cask "font-source-sans-pro"
+cask "font-source-serif-pro"

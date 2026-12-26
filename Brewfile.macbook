@@ -1,0 +1,31 @@
+# Only installed when chezmoi's "machine" is "macbook": local runtimes and work tools.
+# The Studio does without these and uses containers. Create Brewfile.studio for its extras.
+
+# Runtimes (versions in home/dot_config/mise/config.toml)
+brew "mise"
+
+# PHP (8.3 is the default, see home/dot_zshrc)
+# Third-party taps must be trusted explicitly or Homebrew refuses to load them.
+tap "shivammathur/php", trusted: true
+tap "shivammathur/extensions", trusted: true
+brew "shivammathur/php/php@8.3"
+brew "shivammathur/extensions/phpredis@8.3"
+brew "shivammathur/extensions/rdkafka@8.3"
+brew "shivammathur/php/php@8.4"
+brew "shivammathur/extensions/phpredis@8.4"
+brew "shivammathur/extensions/imagick@8.4"
+brew "shivammathur/extensions/xdebug@8.4"
+brew "composer" # pulls in the latest php as a dependency
+
+# CLI extras
+brew "coreutils"
+brew "ffmpeg"
+brew "grep"
+brew "imagemagick"
+brew "mysql-client"
+brew "poppler"
+brew "stripe-cli"
+brew "wget"
+
+# Work compliance agent: check whether the Studio needs it too
+cask "drata-agent"
