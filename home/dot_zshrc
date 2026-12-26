@@ -1,0 +1,30 @@
+# Managed by chezmoi. Private or machine-only settings go in ~/.zshrc.local
+
+# Oh My Zsh (kept up to date by chezmoi)
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="robbyrussell"
+zstyle ':omz:update' mode disabled
+plugins=(git)
+fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
+source "$ZSH/oh-my-zsh.sh"
+
+# PATH: entries are de-duplicated, missing folders are skipped
+typeset -U path
+export PNPM_HOME="$HOME/Library/pnpm"
+path=(
+  "$HOME/.local/bin"(N)
+  "$PNPM_HOME"(N)
+  /opt/homebrew/opt/php@8.3/{bin,sbin}(N)
+  /opt/homebrew/opt/mysql-client/bin(N)
+  $path
+  "$HOME/.composer/vendor/bin"(N)
+)
+
+export NODE_USE_SYSTEM_CA=1
+
+# Shims keep mise behind direnv, so docker-dev's container wrappers win inside projects
+(( $+commands[mise] )) && eval "$(mise activate zsh --shims)"
+(( $+commands[direnv] )) && eval "$(direnv hook zsh)"
+
+[[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+true

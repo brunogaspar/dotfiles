@@ -1,0 +1,11 @@
+#!/bin/bash
+{{- $base := joinPath .chezmoi.workingTree "Brewfile" }}
+{{- $extra := joinPath .chezmoi.workingTree (printf "Brewfile.%s" .machine) }}
+# Brewfile: {{ include $base | sha256sum }}
+set -euo pipefail
+eval "$(/opt/homebrew/bin/brew shellenv)"
+brew bundle --file {{ $base | quote }}
+{{- if stat $extra }}
+# Brewfile.{{ .machine }}: {{ include $extra | sha256sum }}
+brew bundle --file {{ $extra | quote }}
+{{- end }}

@@ -1,0 +1,49 @@
+# GUI apps, installed last. Uncomment anything you want back.
+
+# Essentials
+cask "1password"
+cask "1password-cli"
+cask "google-chrome"
+
+# Work
+cask "linear"
+cask "mailbird"
+cask "notion-calendar"
+cask "slack"
+cask "tuple"
+
+# Development
+cask "bruno"
+cask "claude"
+cask "claude-code"
+cask "codex"
+cask "orbstack" # provides docker and docker compose
+cask "phpstorm"
+cask "tableplus"
+cask "tower"
+cask "visual-studio-code"
+cask "warp"
+
+# Files, media, design
+cask "adobe-creative-cloud" # Photoshop, Illustrator etc. are installed from inside it
+cask "dropbox"
+cask "elmedia-player"
+cask "google-drive"
+cask "silhouette-studio"
+cask "spotify"
+cask "the-unarchiver"
+
+# Personal
+cask "chatgpt"
+cask "discord"
+
+# --- Undecided: on the MacBook, but looks unused or replaced ---
+# cask "android-studio"    # cask registered, app no longer in /Applications
+# cask "cursor"            # last opened 2025-10; Homebrew now installs it as "Grok Build"
+# cask "droplr"            # cask registered, app no longer in /Applications
+# cask "etcher"            # last opened 2026-02
+# cask "grok-bot"          # installed, no usage date recorded
+# cask "jetbrains-toolbox" # last opened 2025-09; PhpStorm is installed directly
+# cask "postman"           # overlaps with Bruno
+# cask "zed"               # last opened 2025-09
+# cask "zoom"              # cask registered, app no longer in /Applications

@@ -1,0 +1,13 @@
+# Global runtimes. Projects override these with mise.toml or .nvmrc.
+# Private tools go in ~/.config/mise/config.local.toml (not in this repo).
+[tools]
+node = ["26", "24", "22"] # the first one is the default
+pnpm = "10"
+python = "3.13"
+"npm:cf" = "latest"
+"npm:mintlify" = "latest"
+# java = "temurin-17" # Android builds
+# rust = "stable"     # Tauri
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]

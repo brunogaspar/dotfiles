@@ -1,0 +1,4 @@
+# App Store apps. Sign in to the App Store first, then run:
+#   brew bundle --file Brewfile.mas
+mas "Magnet", id: 441258766
+mas "Xcode", id: 497799835

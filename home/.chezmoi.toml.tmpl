@@ -1,0 +1,5 @@
+{{- $machine := promptChoiceOnce . "machine" "Which Mac is this" (list "studio" "macbook") -}}
+{{- $email := promptStringOnce . "email" "Git email" -}}
+[data]
+machine = {{ $machine | quote }}
+email = {{ $email | quote }}

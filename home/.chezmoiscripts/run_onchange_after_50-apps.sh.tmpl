@@ -1,0 +1,6 @@
+#!/bin/bash
+{{- $apps := joinPath .chezmoi.workingTree "Brewfile.apps" }}
+# Brewfile.apps: {{ include $apps | sha256sum }}
+set -euo pipefail
+eval "$(/opt/homebrew/bin/brew shellenv)"
+brew bundle --file {{ $apps | quote }}

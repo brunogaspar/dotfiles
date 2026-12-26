@@ -1,0 +1,7 @@
+{{ if eq .machine "macbook" -}}
+#!/bin/bash
+# mise config: {{ include "dot_config/mise/config.toml" | sha256sum }}
+set -euo pipefail
+eval "$(/opt/homebrew/bin/brew shellenv)"
+mise install
+{{ end -}}
